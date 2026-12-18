@@ -1,0 +1,14 @@
+{
+  "minVersion": "0.5.0",
+  "betaDays": 3,
+  "changes": [
+    {
+      "kind": "sicherheit",
+      "text": "Bekannte Sicherheitslücken im Unterbau der Web-Oberfläche und in mitgelieferten Bibliotheken geschlossen, unter anderem beim Bereinigen eingefügter Inhalte"
+    },
+    {
+      "kind": "sicherheit",
+      "text": "Mitgelieferte Dienste auf aktuellem Stand mit den neuesten Sicherheitskorrekturen: Webserver, Datenbank, Backup, Virenscanner und Angriffserkennung"
+    }
+  ]
+}
