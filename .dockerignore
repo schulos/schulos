@@ -13,6 +13,8 @@ test-results
 **/tsconfig.tsbuildinfo
 docs
 e2e
+# TD-17: importiert e2e/uhr.ts – ohne e2e/ scheitert sonst die Typprüfung im Next-Build
+playwright.config.ts
 Dockerfile
 compose*.yaml
 schulos.env
