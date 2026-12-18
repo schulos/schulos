@@ -174,7 +174,8 @@ describe("INV-05: Ausleihe – Service", () => {
 
     // Rückgabe mit Befund, zweite Rückgabe abgewiesen
     await expect(returnLoan(h.db, jana, id, null)).rejects.toThrow(ForbiddenError);
-    await returnLoan(h.db, klaus, id, "Hülle eingerissen");
+    // feste Uhr: „nach Fristende“ hängt sonst vom echten Datum ab (TD-17)
+    await returnLoan(h.db, klaus, id, "Hülle eingerissen", new Date(`${today}T10:00:00Z`));
     expect(await loanOf(id)).toMatchObject({ returnNote: "Hülle eingerissen", overdueLevel: 0 });
     expect((await loanOf(id)).returnedAt).toBeInstanceOf(Date);
     expect(await fieldErrors(returnLoan(h.db, klaus, id, null))).toEqual({ loan: "Die Rückgabe ist schon gebucht" });
