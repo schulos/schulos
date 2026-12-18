@@ -384,7 +384,7 @@ werden danach gelöscht. Der bestehende Schutz (Demo-Login nur bei Demo-DB) blei
   mit denselben UI-Bausteinen wie SchulOS. Das Repo wird dafür auf npm-Workspaces umgestellt:
   SchulOS bleibt im Repo-Root, dazu `apps/backup` und `packages/ui` (Entscheidung 2026-10-04).
 
-**Backup-Agent (umgesetzt in B-24, `apps/agent`):** eigener Container im Haupt-Stack (Node 24, restic 0.19.1, `pg_dump` 18,
+**Backup-Agent (umgesetzt in B-24, `apps/agent`):** eigener Container im Haupt-Stack (Node 24, restic 0.20.0, `pg_dump` 18,
 uid 1000 wie die App), Volumes `config` (rw – liest `backup-pairing.json`, schreibt `backup-agent-state.json`) und `files` (ro),
 `DATABASE_URL` wie die App. Jede Minute holt er den Plan (`GET /api/agent/plan`, Agent-Token, TLS gepinnt): Uhrzeiten (Vorgabe 01:30,
 verpasste Termine werden bis 12 h nachgeholt) und „Jetzt sichern“. Ein Lauf = ein Snapshot mit Datenbank-Dump (`pg_dump -Fc`),
