@@ -1,28 +1,6 @@
-import { expect, type Browser, type BrowserContext, type Locator, type Page } from "@playwright/test";
+import { expect, type Browser, type Locator, type Page } from "@playwright/test";
 
 export const DEMO_PASSWORD = "schulos";
-
-/**
- * TD-17: Browser-Uhr auf die feste E2E-Uhr des Servers verschieben (scripts/e2e-uhr.mjs, `SCHULOS_E2E_UHR_OFFSET`). Nur für
- * Kontexte nötig, deren Seiten selbst mit „jetzt“ rechnen (z. B. Ablauf der Offline-Eingabe); vor der ersten Seite aufrufen.
- * Die Zeit läuft normal weiter; `page.clock.install()` danach übernimmt die verschobene Zeit.
- */
-export async function useE2eClock(context: BrowserContext) {
-  const offset = Number(process.env.SCHULOS_E2E_UHR_OFFSET);
-  if (!Number.isFinite(offset) || offset === 0) return;
-  await context.addInitScript((ms: number) => {
-    const g = globalThis as typeof globalThis & { __schulosE2eUhr?: boolean };
-    if (g.__schulosE2eUhr) return;
-    const RealDate = Date;
-    const now = () => RealDate.now() + ms;
-    g.Date = new Proxy(RealDate, {
-      construct: (target, args, newTarget) => Reflect.construct(target, args.length === 0 ? [now()] : args, newTarget),
-      apply: () => new RealDate(now()).toString(),
-      get: (target, prop, receiver) => (prop === "now" ? now : Reflect.get(target, prop, receiver)),
-    });
-    g.__schulosE2eUhr = true;
-  }, offset);
-}
 
 export async function login(page: Page, username: string, password = DEMO_PASSWORD) {
   await page.goto("/login");

@@ -2,7 +2,7 @@
 // PGlite im Server-Prozess). `SCHULOS_E2E_UHR_OFFSET` (ms) verschiebt `Date` um einen festen Betrag – die Zeit läuft ab dem
 // Startzeitpunkt normal weiter, Timer und `performance.now()` bleiben unberührt. Ohne die Variable ändert sich nichts.
 // Grund: Specs und Demo-Daten rechnen mit „heute“ (Schuljahr, Halbjahr, Ferien, Fristen); mit dem echten Datum wurden sie
-// nach Wochen rot. Der Browser behält die echte Uhr.
+// nach Wochen rot. Den Browser verschiebt e2e/uhr.ts (aus playwright.config.ts).
 const offset = Number(process.env.SCHULOS_E2E_UHR_OFFSET);
 
 if (Number.isFinite(offset) && offset !== 0 && !globalThis.__schulosE2eUhr) {
