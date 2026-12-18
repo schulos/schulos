@@ -1,4 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { registerE2eBrowserClock } from "./e2e/uhr";
+
+// TD-17: feste Uhr auch im Browser (die Konfiguration lädt jeder Worker; ohne SCHULOS_E2E_UHR_OFFSET wirkungslos)
+registerE2eBrowserClock();
 
 // SCHULOS_E2E_PORT: anderer Port, wenn 3130 schon belegt ist (parallele Arbeitskopien)
 const PORT = Number(process.env.SCHULOS_E2E_PORT || 3130);

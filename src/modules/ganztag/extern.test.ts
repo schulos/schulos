@@ -18,7 +18,8 @@ const NOW = new Date("2026-11-10T10:00:00Z");
 
 describe("Ganztag GT-13 externe Leitungen (DB)", () => {
   let h: DbHandle;
-  const p = (id: string) => loadPermissions(h.db, id);
+  // feste Uhr: das Konto läuft am 2026-12-01 ab – mit der echten Uhr wäre es danach gesperrt (TD-17)
+  const p = (id: string) => loadPermissions(h.db, id, NOW);
   let ext = "";
 
   beforeAll(async () => {
