@@ -3,9 +3,9 @@
 # Daten:  /srv/schulos-backup/{db,config,rest} (Volumes; rest = Repositories + .htpasswd, geteilt mit dem rest-server)
 # Konfiguration: backup.env, siehe INSTALLATION.md §8.1
 ARG NODE_IMAGE=node:24-alpine
-ARG RESTIC_IMAGE=restic/restic:0.19.1
+ARG RESTIC_IMAGE=restic/restic:0.20.0
 # rclone für die Offsite-Kopie (B-37): SFTP, S3 u. a.; restic nutzt es als Backend (rclone:<remote>:<pfad>)
-ARG RCLONE_IMAGE=rclone/rclone:1.75.2
+ARG RCLONE_IMAGE=rclone/rclone:1.76.1
 
 FROM ${RESTIC_IMAGE} AS restic
 FROM ${RCLONE_IMAGE} AS rclone

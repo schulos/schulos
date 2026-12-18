@@ -1,9 +1,9 @@
 # SchulOS Backup-Agent – läuft im Haupt-Stack neben der App (gleiche Volumes config + files, Datenbank im internen Netz)
 # Bauen (aus dem Repo-Root, wegen der Workspaces):  docker build -f apps/agent/Dockerfile -t schulos-agent:dev .
 ARG NODE_IMAGE=node:24-alpine
-ARG RESTIC_IMAGE=restic/restic:0.19.1
+ARG RESTIC_IMAGE=restic/restic:0.20.0
 # rclone: Wiederherstellung direkt aus der Offsite-Kopie (Installer „aus Offsite“, B-42) – gleiche Version wie im Backupserver
-ARG RCLONE_IMAGE=rclone/rclone:1.75.2
+ARG RCLONE_IMAGE=rclone/rclone:1.76.1
 
 FROM ${NODE_IMAGE} AS build
 WORKDIR /app

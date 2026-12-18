@@ -99,7 +99,7 @@ services:
 
   rest-server:
     <<: *haertung
-    image: ${SCHULOS_REST_IMAGE:-restic/rest-server:0.14.0}
+    image: ${SCHULOS_REST_IMAGE:-restic/rest-server:0.15.0}
     restart: unless-stopped
     # gleicher Benutzer wie die Backup-App: deren Aufräumen (prune) muss die Repository-Dateien löschen können
     user: "1000:1000"
