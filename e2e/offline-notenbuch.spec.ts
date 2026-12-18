@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { collectErrors, confirmNotenbuchNotice, DEMO_PASSWORD, login } from "./helpers";
+import { collectErrors, confirmNotenbuchNotice, DEMO_PASSWORD, login, useE2eClock } from "./helpers";
 
 // P5-20: Offline-Eingabe auf Dienstgeräten. Dateiname „offline-…“, damit der Lauf (localeCompare) nach notenbuch.spec.ts kommt (dessen
 // P5-17-Test erwartet den Datenschutzhinweis für jana.brandt beim ersten Öffnen; hier wird er mitbestätigt). Ohne Schul-CA im E2E-Server gibt es kein Gerätezertifikat – die Vorgabe
@@ -67,6 +67,8 @@ async function setOfflineMode(browser: Browser, value: "zertifikat" | "schulnetz
 
 test.beforeAll(async ({ browser }) => {
   ctx = await browser.newContext();
+  // TD-17: die Offline-Eingabe läuft nach Server-Uhr ab – der Browser muss dieselbe (feste) Uhr sehen
+  await useE2eClock(ctx);
   page = await ctx.newPage();
   errors = collectErrors(page);
 });

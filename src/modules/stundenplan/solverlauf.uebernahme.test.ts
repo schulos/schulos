@@ -54,6 +54,8 @@ describe("A1: Verlegung und Zusammenlegung beim Übernehmen/Zurücknehmen", () =
 
   it("Verlegung kommt mit Zielstunde zurück; Zusammenlegung in eine ersetzte Stunde wird gesichert, gezählt und mit aufnehmender Stunde wiederhergestellt", async () => {
     const from = "2026-11-09"; // Montag
+    // die Demo-Vertretungen liegen am nächsten echten Schultag – ab dem 09.11. zählten sie hier mit (TD-17)
+    await h.db.delete(timetableSubstitutions);
     const lessons = await h.db.select().from(timetableLessons).where(and(isNull(timetableLessons.couplingId), eq(timetableLessons.weekday, 0), eq(timetableLessons.week, "all")));
     const moved = lessons.find((l) => l.groupId === "g-7b" && l.periodNr > 1)!;
     // Gast (fixiert → bleibt) und aufnehmende Stunde (wird ersetzt) zur selben Zeit in verschiedenen Gruppen
