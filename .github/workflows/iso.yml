@@ -44,6 +44,10 @@ on:
         description: "statt der Tests: denselben Commit zweimal bauen und vergleichen (B-47, iso/repro.sh, ~1,5 h)"
         type: boolean
         default: false
+      debian_snapshot:
+        description: "Debian-Stand statt iso/debian-snapshot des Stands (JJJJMMTTThhmmssZ) – für eine Release-ISO, deren Stand nicht mehr baut (TD-19)"
+        type: string
+        required: false
 
 concurrency:
   group: iso-${{ github.ref }}
@@ -142,10 +146,17 @@ jobs:
         env:
           ISO_VERSION: ${{ inputs.version || format('dev-{0}', github.sha) }}
           RELEASE: ${{ inputs.release }}
+          DEBIAN_SNAPSHOT: ${{ inputs.debian_snapshot }}
           GH_TOKEN: ${{ github.token }}
           SCHULOS_REGISTRY_USER: ${{ github.actor }}
           SCHULOS_REGISTRY_TOKEN: ${{ github.token }}
         run: |
+          # TD-19: abweichender Debian-Stand (z. B. Release-Commit mit neuerem Build-Container als sein Snapshot)
+          if [ -n "$DEBIAN_SNAPSHOT" ]; then
+            printf '%s' "$DEBIAN_SNAPSHOT" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$' || { echo "debian_snapshot: JJJJMMTTThhmmssZ erwartet" >&2; exit 64; }
+            export SCHULOS_DEBIAN_MIRROR="https://snapshot.debian.org/archive/debian/$DEBIAN_SNAPSHOT"
+            export SCHULOS_DEBIAN_SECURITY="https://snapshot.debian.org/archive/debian-security/$DEBIAN_SNAPSHOT"
+          fi
           if [ -n "$RELEASE" ]; then bash iso/build-docker.sh --release "$RELEASE" --out iso/out --rauchtest
           else bash iso/build-docker.sh --version "$ISO_VERSION" --out iso/out --rauchtest; fi
       # GitHub-Runner: gleich hochladen (auch nach fehlgeschlagenen Tests wiederverwendbar); Build-VM: liegen lassen
