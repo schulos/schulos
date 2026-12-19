@@ -39,8 +39,12 @@ ENV SCHULOS_VERSION=${SCHULOS_VERSION} \
     SCHULOS_CONFIG_DIR=/srv/schulos/config \
     FILES_DIR=/srv/schulos/files \
     PGLITE_DIR=/srv/schulos/db/pglite
+# TD-18: Alpine-Pakete des Basis-Images auf Stand (Sicherheitskorrekturen vor dem nächsten Basis-Image, z. B. busybox);
+# npm/npx braucht zur Laufzeit niemand – raus, samt ihrer Abhängigkeiten (Trivy: tar im mitgelieferten npm)
 # apk.log enthält Uhrzeiten → raus (reproduzierbares Image, B-47)
-RUN apk add --no-cache tini \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache tini \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
  && rm /var/log/apk.log \
  && mkdir -p /srv/schulos/config /srv/schulos/files /srv/schulos/db \
  && chown -R node:node /srv/schulos

@@ -33,8 +33,12 @@ LABEL org.opencontainers.image.version=${SCHULOS_VERSION} \
 # CA-01: ebenso step_ca (nur lesend eingehängt – legt der Agent das Volume zuerst an, muss es trotzdem step, uid 1000, gehören)
 # und die Übergabeordner einer Wiederherstellung (Caddy liest über die Gruppe 1000). caddy-data bewusst NICHT anlegen: das
 # Volume caddy_data muss root gehören, sonst kann Caddy (root ohne Capabilities) dort nichts anlegen.
+# TD-18: Alpine-Pakete des Basis-Images auf Stand (Sicherheitskorrekturen vor dem nächsten Basis-Image, z. B. busybox);
+# npm/npx braucht zur Laufzeit niemand – raus, samt ihrer Abhängigkeiten (Trivy: tar im mitgelieferten npm)
 # apk.log enthält Uhrzeiten → raus (reproduzierbares Image, B-47)
-RUN apk add --no-cache tini postgresql18-client \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache tini postgresql18-client \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
  && rm /var/log/apk.log \
  && mkdir -p /srv/schulos/config /srv/schulos/files /srv/schulos/step-ca /srv/schulos/rueckspiel-caddy /srv/schulos/rueckspiel-step-ca \
  && chown -R node:node /srv/schulos \
