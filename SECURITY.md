@@ -1,5 +1,9 @@
 # Sicherheitslücken melden
 
+> **Entwicklung eingestellt (Dezember 2026).** Das Repository ist archiviert. Meldungen werden nicht mehr entgegengenommen
+> oder bearbeitet, und **keine Version** bekommt noch Sicherheitskorrekturen. Bitte SchulOS nicht mit echten Daten
+> betreiben. Der folgende Text beschreibt das frühere Vorgehen und gilt nicht mehr.
+
 **Bitte keine öffentlichen Issues, Diskussionen oder Pull Requests für Sicherheitslücken.**
 
 Melden Sie Schwachstellen vertraulich über **GitHub Security Advisories**: im Repository unter

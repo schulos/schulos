@@ -3,6 +3,12 @@
 Das Betriebssystem für die Schule: Verwaltung als Kern, Module als „Apps“. Eine quelloffene Schulplattform für
 Kommunikation, Organisation und Unterricht – selbst betrieben auf einem Server der Schule, mit eigenem Backupserver.
 
+> **Entwicklung eingestellt (Dezember 2026).** SchulOS wird nicht weiterentwickelt, dieses Repository ist archiviert.
+> Version 0.14.2 ist das letzte Release. Es gibt **keine Sicherheitsupdates** mehr, auch nicht für die mitgelieferten
+> Fremd-Images; bekannte Lücken bleiben offen. **Bitte nicht mit echten Daten betreiben.** Code und Releases bleiben
+> unter der AGPL-3.0 abrufbar, Forks sind willkommen. Angaben weiter unten zu Fehlermeldungen, Mitwirken und Updates
+> gelten nicht mehr.
+
 > **Status: Vorschau (Versionen 0.x) – ohne Gewähr, ohne Support.**
 > SchulOS ist als Lern- und Homelab-Projekt entstanden und bisher **an keiner Schule im Echtbetrieb**. Es wird ohne
 > Gewährleistung und Haftung bereitgestellt (AGPL-3.0, §§ 15–16). Es gibt keinen Support, keine Hotline und keine
